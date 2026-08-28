@@ -8,14 +8,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        blush: { 50: '#fdf2f8', 100: '#fce7f3', 200: '#fbcfe8', 300: '#f9a8d4', 400: '#f472b6', 500: '#ec4899', 600: '#db2777' },
-                        sage: { 50: '#f0fdf4', 100: '#dcfce7', 600: '#16a34a', 700: '#15803d', 800: '#166534' }
+                        blush: { 50: '#fdf6f7', 100: '#f7e6e9', 200: '#eecdD2', 300: '#d9aab5', 400: '#c48a9a', 500: '#b56b82', 600: '#9d5670', 700: '#81465c' },
+                        sage: { 50: '#f4f7f4', 100: '#e3ebe3', 600: '#5a7a5a', 700: '#4a654a' }
                     },
                     fontFamily: { sans: ['Inter','sans-serif'], display: ['Playfair Display','serif'] }
                 }
@@ -26,41 +26,50 @@
         html { scroll-behavior: smooth; overflow-x: hidden; }
         body { overflow-x: hidden; }
         .whatsapp-float { position: fixed; bottom: 20px; right: 20px; z-index: 50; }
-        .hero-overlay { background: linear-gradient(105deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.88) 45%, rgba(255,255,255,0.55) 70%, rgba(255,255,255,0.15) 100%); }
+        .hero-overlay { background: linear-gradient(105deg, rgba(253,246,247,0.97) 0%, rgba(253,246,247,0.88) 42%, rgba(253,246,247,0.52) 68%, rgba(253,246,247,0.12) 100%); }
         .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.07); }
         @media (max-width: 640px) {
-            .hero-overlay { background: linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.88) 60%, rgba(255,255,255,0.75) 100%); }
+            .hero-overlay { background: linear-gradient(180deg, rgba(253,246,247,0.95) 0%, rgba(253,246,247,0.88) 58%, rgba(253,246,247,0.72) 100%); }
         }
     </style>
 </head>
-<body class="bg-[#fffbfb] font-sans antialiased overflow-x-hidden">
+<body class="bg-[#fdfaf8] font-sans antialiased overflow-x-hidden">
 
     <!-- Top bar -->
     <div class="bg-stone-900 text-stone-200 text-xs py-2 px-4 overflow-hidden">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
             <span class="flex flex-wrap items-center gap-1.5 min-w-0">
-                <span class="w-2 h-2 bg-blush-400 rounded-full flex-shrink-0"></span>
+                <span class="w-2 h-2 bg-blush-300 rounded-full flex-shrink-0"></span>
                 <span class="min-w-0">Junín, Mendoza · Envíos a domicilio</span>
                 <span class="hidden sm:inline text-stone-500">·</span>
                 <span class="text-stone-400">Lun a Sáb 8:30 a 13:00 y 16:30 a 20:30</span>
             </span>
-            <a href="https://www.facebook.com/profile.php?id=100000000000000" target="_blank" rel="noopener" class="flex items-center gap-1.5 hover:text-white transition font-semibold flex-shrink-0">
-                Facebook · Florería Casa Lanza
-            </a>
+            <span class="text-stone-400 flex-shrink-0">Facebook · Florería Casa Lanza</span>
         </div>
     </div>
 
     <!-- Nav -->
-    <nav class="bg-white shadow-sm sticky top-0 z-40 border-b border-stone-200">
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-stone-200">
         <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5 min-w-0 flex-shrink">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 bg-blush-500 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <span class="text-white font-black text-sm">CL</span>
+            <div class="flex items-center gap-3 min-w-0 flex-shrink">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 bg-blush-500 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
+                    <!-- Flor elegante SVG -->
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3.2"/>
+                        <path d="M12 2.8c1.1 1.8 1.7 3.2 1.7 4.6"/>
+                        <path d="M12 2.8c-1.1 1.8-1.7 3.2-1.7 4.6"/>
+                        <path d="M19.2 12c-1.8-1.1-3.2-1.7-4.6-1.7"/>
+                        <path d="M4.8 12c1.8 1.1 3.2 1.7 4.6 1.7"/>
+                        <path d="M17.1 6.9c-2 .2-3.5.8-4.6 1.9"/>
+                        <path d="M6.9 17.1c2-.2 3.5-.8 4.6-1.9"/>
+                        <path d="M17.1 17.1c-2-.2-3.5-.8-4.6-1.9"/>
+                        <path d="M6.9 6.9c2 .2 3.5.8 4.6 1.9"/>
+                    </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="font-black text-stone-900 leading-none tracking-tight text-sm sm:text-base">CASA LANZA</p>
-                    <p class="font-bold text-blush-500 text-[10px] sm:text-xs tracking-[0.18em] leading-none">FLORERÍA · JUNÍN</p>
+                    <p class="font-black text-stone-900 leading-none tracking-tight text-sm sm:text-[15px]">CASA LANZA</p>
+                    <p class="font-semibold text-blush-500 text-[10px] sm:text-[11px] tracking-[0.2em] leading-none">FLORERÍA · JUNÍN</p>
                 </div>
             </div>
             <div class="hidden lg:flex items-center gap-6 text-sm font-semibold text-stone-600 flex-shrink-0">
@@ -70,7 +79,7 @@
                 <a href="#contacto" class="hover:text-blush-600 transition">Contacto</a>
             </div>
             <a href="https://wa.me/542364515627?text=Hola%20Florer%C3%ADa%20Casa%20Lanza!%20Quiero%20consultar%20por%20un%20ramo" 
-               class="bg-blush-500 text-white px-3 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold hover:bg-blush-600 transition flex items-center gap-1.5 sm:gap-2 shadow-md whitespace-nowrap flex-shrink-0">
+               class="bg-blush-500 text-white px-3 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold hover:bg-blush-600 transition flex items-center gap-1.5 sm:gap-2 shadow-sm whitespace-nowrap flex-shrink-0">
                 <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 <span class="hidden xs:inline">Consultar por WhatsApp</span><span class="xs:hidden">WhatsApp</span>
             </a>
@@ -80,12 +89,12 @@
     <!-- Hero -->
     <section id="inicio" class="relative overflow-hidden flex items-center">
         <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1487537023671-8dce1a785863?w=1920&h=1080&fit=crop" alt="Ramos de flores" class="w-full h-full object-cover">
+            <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=1920&h=1080&fit=crop" alt="Ramo de rosas elegantes" class="w-full h-full object-cover">
             <div class="absolute inset-0 hero-overlay"></div>
         </div>
         <div class="relative z-10 max-w-7xl mx-auto px-4 py-10 sm:py-14 md:py-20 w-full grid lg:grid-cols-12 gap-6 sm:gap-8 items-center">
             <div class="lg:col-span-7 min-w-0">
-                <span class="inline-flex items-center gap-2 bg-blush-500 text-white text-[11px] sm:text-xs font-black tracking-widest uppercase px-3 py-1.5 rounded-full">Junín · Mendoza</span>
+                <span class="inline-flex items-center gap-2 bg-white text-blush-700 text-[11px] sm:text-xs font-black tracking-widest uppercase px-3 py-1.5 rounded-full shadow-sm border border-blush-100">Junín · Mendoza</span>
                 <h1 class="font-display text-[30px] xs:text-3xl sm:text-4xl md:text-5xl font-bold text-stone-900 leading-[0.95] mt-4 tracking-tight break-words">
                     Flores que<br>
                     <span class="italic text-blush-600 font-semibold">emocionan.</span>
@@ -94,13 +103,13 @@
                     Ramos, centros de mesa y decoración para cada momento. Frescura, dedicación y entrega a domicilio en Junín.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-3 mt-6 sm:mt-8">
-                    <a href="https://wa.me/542364515627?text=Hola%20Casa%20Lanza!%20Quiero%20consultar%20por%20un%20ramo" class="bg-blush-500 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-extrabold hover:bg-blush-600 transition shadow-lg flex items-center justify-center gap-2 text-center">
+                    <a href="https://wa.me/542364515627?text=Hola%20Casa%20Lanza!%20Quiero%20consultar%20por%20un%20ramo" class="bg-blush-500 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold hover:bg-blush-600 transition shadow-md flex items-center justify-center gap-2 text-center">
                         <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
                         Pedir ramo por WhatsApp
                     </a>
-                    <a href="#ramos" class="bg-white border-2 border-stone-900 text-stone-900 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-extrabold hover:bg-stone-900 hover:text-white transition text-center">Ver ramos</a>
+                    <a href="#ramos" class="bg-white border border-stone-300 text-stone-800 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold hover:bg-stone-50 transition text-center">Ver ramos</a>
                 </div>
-                <div class="flex flex-wrap gap-3 sm:gap-6 mt-6 sm:mt-8 text-stone-600 text-xs sm:text-sm font-semibold">
+                <div class="flex flex-wrap gap-3 sm:gap-6 mt-6 sm:mt-8 text-stone-600 text-xs sm:text-sm font-medium">
                     <span class="flex items-center gap-2">🌸 Flores frescas del día</span>
                     <span class="flex items-center gap-2">🚚 Envíos en Junín</span>
                     <span class="flex items-center gap-2">💐 Para toda ocasión</span>
@@ -109,8 +118,8 @@
             <div class="lg:col-span-5 min-w-0">
                 <div class="bg-white rounded-[20px] sm:rounded-[28px] p-4 sm:p-6 shadow-xl border border-stone-100">
                     <div class="flex items-center justify-between gap-2 mb-4">
-                        <p class="font-black text-stone-900 tracking-tight text-sm sm:text-base">Consultá sin moverte</p>
-                        <span class="bg-green-100 text-green-700 text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-full whitespace-nowrap">Respuesta rápida</span>
+                        <p class="font-bold text-stone-900 tracking-tight text-sm sm:text-base">Consultá sin moverte</p>
+                        <span class="bg-sage-50 text-sage-700 border border-green-100 text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap">Respuesta rápida</span>
                     </div>
                     <div class="space-y-3">
                         <a href="https://wa.me/542364515627?text=Hola%20Casa%20Lanza!%20Quiero%20consultar%20por%20un%20ramo" class="flex items-center gap-3 bg-stone-900 text-white rounded-2xl p-4 hover:bg-black transition">
@@ -124,8 +133,8 @@
                             <span class="text-white/60 flex-shrink-0">→</span>
                         </a>
                         <div class="grid grid-cols-2 gap-2 sm:gap-3">
-                            <div class="bg-blush-50 rounded-2xl p-3 sm:p-4 border border-blush-100 min-w-0">
-                                <p class="font-mono text-[11px] sm:text-xs text-blush-700">HORARIO</p>
+                            <div class="bg-[#fdf6f7] rounded-2xl p-3 sm:p-4 border border-blush-100 min-w-0">
+                                <p class="font-mono text-[11px] sm:text-xs text-blush-600">HORARIO</p>
                                 <p class="font-bold text-stone-900 text-xs sm:text-sm mt-1 leading-tight">Lun a Sáb<br>8:30 a 13 · 16:30 a 20:30</p>
                             </div>
                             <div class="bg-sage-50 rounded-2xl p-3 sm:p-4 border border-green-100 min-w-0">
@@ -144,29 +153,29 @@
     <section id="ramos" class="py-12 md:py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4">
             <div class="text-center mb-8">
-                <p class="text-blush-600 font-black text-xs tracking-[0.18em] uppercase">Nuestros ramos</p>
+                <p class="text-blush-500 font-bold text-xs tracking-[0.18em] uppercase">Nuestros ramos</p>
                 <h2 class="text-3xl md:text-4xl font-black text-stone-900 tracking-tight mt-1">Para cada momento especial</h2>
                 <p class="text-stone-500 mt-2 max-w-2xl mx-auto">Cumpleaños, aniversarios, condolencias o simplemente para alegrar el día.</p>
             </div>
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <a href="https://wa.me/542364515627?text=Hola!%20Consulto%20por%20Ramos%20cl%C3%A1sicos" class="group bg-blush-50 rounded-3xl p-5 border border-blush-100 card-hover text-center">
-                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-sm">💐</div>
-                    <h3 class="font-extrabold text-stone-900">Ramos Clásicos</h3>
+                <a href="https://wa.me/542364515627?text=Hola!%20Consulto%20por%20Ramos%20cl%C3%A1sicos" class="group bg-[#fdf6f7] rounded-3xl p-5 border border-blush-100 card-hover text-center">
+                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-sm text-lg">💐</div>
+                    <h3 class="font-bold text-stone-900">Ramos Clásicos</h3>
                     <p class="text-stone-500 text-xs mt-1">Rosas, liliums y mixtos</p>
                 </a>
                 <a href="https://wa.me/542364515627?text=Hola!%20Consulto%20por%20Centros%20de%20mesa" class="group bg-white rounded-3xl p-5 border border-stone-200 card-hover text-center">
-                    <div class="w-12 h-12 bg-sage-50 rounded-2xl flex items-center justify-center mx-auto mb-3">🌷</div>
-                    <h3 class="font-extrabold text-stone-900">Centros de Mesa</h3>
+                    <div class="w-12 h-12 bg-stone-50 rounded-2xl flex items-center justify-center mx-auto mb-3 text-lg">🌷</div>
+                    <h3 class="font-bold text-stone-900">Centros de Mesa</h3>
                     <p class="text-stone-500 text-xs mt-1">Para tu hogar o evento</p>
                 </a>
                 <a href="https://wa.me/542364515627?text=Hola!%20Consulto%20por%20Decoraci%C3%B3n%20para%20eventos" class="group bg-white rounded-3xl p-5 border border-stone-200 card-hover text-center">
-                    <div class="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center mx-auto mb-3">🎉</div>
-                    <h3 class="font-extrabold text-stone-900">Eventos</h3>
+                    <div class="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center mx-auto mb-3 text-lg">🎉</div>
+                    <h3 class="font-bold text-stone-900">Eventos</h3>
                     <p class="text-stone-500 text-xs mt-1">Casamientos, 15, bautismos</p>
                 </a>
                 <a href="https://wa.me/542364515627?text=Hola!%20Consulto%20por%20Plantas" class="group bg-white rounded-3xl p-5 border border-stone-200 card-hover text-center">
-                    <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center mx-auto mb-3">🪴</div>
-                    <h3 class="font-extrabold text-stone-900">Plantas</h3>
+                    <div class="w-12 h-12 bg-sage-50 rounded-2xl flex items-center justify-center mx-auto mb-3 text-lg">🪴</div>
+                    <h3 class="font-bold text-stone-900">Plantas</h3>
                     <p class="text-stone-500 text-xs mt-1">Interior y exterior</p>
                 </a>
             </div>
@@ -174,18 +183,18 @@
     </section>
 
     <!-- Productos -->
-    <section class="py-12 md:py-16 bg-stone-50">
+    <section class="py-12 md:py-16 bg-[#fdfaf8]">
         <div class="max-w-7xl mx-auto px-4">
             <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
                 <div>
-                    <p class="text-blush-600 font-black text-xs tracking-[0.18em] uppercase">Más pedidos</p>
+                    <p class="text-blush-500 font-bold text-xs tracking-[0.18em] uppercase">Más pedidos</p>
                     <h2 class="text-3xl md:text-4xl font-black text-stone-900 tracking-tight mt-1">Ramos destacados</h2>
                 </div>
                 <p class="text-stone-500 text-sm max-w-md">Precios de referencia. Consultá por WhatsApp y te armamos algo a tu medida y presupuesto.</p>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
                 <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 card-hover flex flex-col">
-                    <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=600&h=600&fit=crop" alt="Ramo de rosas" class="w-full h-48 object-cover">
+                    <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600&h=600&fit=crop" alt="Ramo de rosas rojas" class="w-full h-52 object-cover">
                     <div class="p-5 flex flex-col flex-1">
                         <p class="text-xs font-bold tracking-widest text-stone-400 uppercase">Clásico · 12 rosas</p>
                         <h3 class="font-bold text-stone-900 mt-1">Ramo Clásico Rojo</h3>
@@ -195,33 +204,33 @@
                     </div>
                 </div>
                 <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 card-hover flex flex-col">
-                    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=600&h=600&fit=crop" alt="Ramo mixto" class="w-full h-48 object-cover">
+                    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=600&h=600&fit=crop" alt="Ramo mixto primaveral" class="w-full h-52 object-cover">
                     <div class="p-5 flex flex-col flex-1">
                         <p class="text-xs font-bold tracking-widest text-stone-400 uppercase">Mixto · Colorido</p>
                         <h3 class="font-bold text-stone-900 mt-1">Ramo Mixto Primaveral</h3>
                         <p class="text-xs text-stone-500 mt-1">Girasoles, margaritas y verdes</p>
                         <p class="text-lg font-black text-stone-900 mt-3">desde $18.000</p>
-                        <a href="https://wa.me/542364515627?text=Hola!%20Me%20interesa%20el%20Ramo%20Mixto%20Primaveral" class="mt-4 bg-white border-2 border-stone-900 text-stone-900 text-sm font-bold py-2.5 rounded-full text-center hover:bg-stone-900 hover:text-white transition">Consultar por WhatsApp</a>
+                        <a href="https://wa.me/542364515627?text=Hola!%20Me%20interesa%20el%20Ramo%20Mixto%20Primaveral" class="mt-4 bg-white border border-stone-300 text-stone-800 text-sm font-bold py-2.5 rounded-full text-center hover:bg-stone-900 hover:text-white hover:border-stone-900 transition">Consultar por WhatsApp</a>
                     </div>
                 </div>
                 <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 card-hover flex flex-col">
-                    <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600&h=600&fit=crop" alt="Centro de mesa" class="w-full h-48 object-cover">
+                    <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=600&h=600&fit=crop" alt="Centro de mesa elegante blanco" class="w-full h-52 object-cover">
                     <div class="p-5 flex flex-col flex-1">
                         <p class="text-xs font-bold tracking-widest text-stone-400 uppercase">Centro de mesa</p>
                         <h3 class="font-bold text-stone-900 mt-1">Centro Elegante Blanco</h3>
                         <p class="text-xs text-stone-500 mt-1">Liliums y rosas blancas</p>
                         <p class="text-lg font-black text-stone-900 mt-3">desde $28.000</p>
-                        <a href="https://wa.me/542364515627?text=Hola!%20Me%20interesa%20el%20Centro%20Elegante%20Blanco" class="mt-4 bg-white border-2 border-stone-900 text-stone-900 text-sm font-bold py-2.5 rounded-full text-center hover:bg-stone-900 hover:text-white transition">Consultar por WhatsApp</a>
+                        <a href="https://wa.me/542364515627?text=Hola!%20Me%20interesa%20el%20Centro%20Elegante%20Blanco" class="mt-4 bg-white border border-stone-300 text-stone-800 text-sm font-bold py-2.5 rounded-full text-center hover:bg-stone-900 hover:text-white hover:border-stone-900 transition">Consultar por WhatsApp</a>
                     </div>
                 </div>
                 <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 card-hover flex flex-col">
-                    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&h=600&fit=crop" alt="Plantas" class="w-full h-48 object-cover">
+                    <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600&h=600&fit=crop" alt="Planta de interior en maceta" class="w-full h-52 object-cover">
                     <div class="p-5 flex flex-col flex-1">
                         <p class="text-xs font-bold tracking-widest text-stone-400 uppercase">Plantas</p>
                         <h3 class="font-bold text-stone-900 mt-1">Planta Interior + Maceta</h3>
                         <p class="text-xs text-stone-500 mt-1">Ideal para regalo duradero</p>
                         <p class="text-lg font-black text-stone-900 mt-3">desde $16.000</p>
-                        <a href="https://wa.me/542364515627?text=Hola!%20Me%20interesan%20las%20plantas" class="mt-4 bg-white border-2 border-stone-900 text-stone-900 text-sm font-bold py-2.5 rounded-full text-center hover:bg-stone-900 hover:text-white transition">Consultar por WhatsApp</a>
+                        <a href="https://wa.me/542364515627?text=Hola!%20Me%20interesan%20las%20plantas" class="mt-4 bg-white border border-stone-300 text-stone-800 text-sm font-bold py-2.5 rounded-full text-center hover:bg-stone-900 hover:text-white hover:border-stone-900 transition">Consultar por WhatsApp</a>
                     </div>
                 </div>
             </div>
@@ -234,36 +243,36 @@
         <div class="max-w-7xl mx-auto px-4">
             <div class="grid lg:grid-cols-2 gap-10 items-center">
                 <div>
-                    <p class="text-blush-600 font-black text-xs tracking-[0.18em] uppercase">Por qué Casa Lanza</p>
+                    <p class="text-blush-500 font-bold text-xs tracking-[0.18em] uppercase">Por qué Casa Lanza</p>
                     <h2 class="text-3xl md:text-4xl font-black text-stone-900 tracking-tight mt-1">Flores frescas, atención cercana</h2>
                     <p class="text-stone-600 mt-4 leading-relaxed">En Junín nos conocen por la frescura y la dedicación en cada ramo. Cada pedido se arma en el momento, con flores del día.</p>
                     <div class="grid sm:grid-cols-2 gap-4 mt-8">
-                        <div class="bg-stone-50 rounded-2xl p-5 border border-stone-100">
-                            <p class="text-2xl">🌸</p>
-                            <h3 class="font-extrabold text-stone-900 mt-2">Flores del día</h3>
+                        <div class="bg-[#fdfaf8] rounded-2xl p-5 border border-stone-100">
+                            <p class="text-xl">🌸</p>
+                            <h3 class="font-bold text-stone-900 mt-2">Flores del día</h3>
                             <p class="text-sm text-stone-600 mt-1">Selección fresca cada mañana.</p>
                         </div>
-                        <div class="bg-stone-50 rounded-2xl p-5 border border-stone-100">
-                            <p class="text-2xl">🚚</p>
-                            <h3 class="font-extrabold text-stone-900 mt-2">Envíos en Junín</h3>
+                        <div class="bg-[#fdfaf8] rounded-2xl p-5 border border-stone-100">
+                            <p class="text-xl">🚚</p>
+                            <h3 class="font-bold text-stone-900 mt-2">Envíos en Junín</h3>
                             <p class="text-sm text-stone-600 mt-1">Entregamos a domicilio.</p>
                         </div>
-                        <div class="bg-stone-50 rounded-2xl p-5 border border-stone-100">
-                            <p class="text-2xl">💬</p>
-                            <h3 class="font-extrabold text-stone-900 mt-2">Armamos a tu medida</h3>
+                        <div class="bg-[#fdfaf8] rounded-2xl p-5 border border-stone-100">
+                            <p class="text-xl">💬</p>
+                            <h3 class="font-bold text-stone-900 mt-2">Armamos a tu medida</h3>
                             <p class="text-sm text-stone-600 mt-1">Decinos tu presupuesto y ocasión.</p>
                         </div>
-                        <div class="bg-stone-50 rounded-2xl p-5 border border-stone-100">
-                            <p class="text-2xl">🎉</p>
-                            <h3 class="font-extrabold text-stone-900 mt-2">Eventos completos</h3>
+                        <div class="bg-[#fdfaf8] rounded-2xl p-5 border border-stone-100">
+                            <p class="text-xl">🎉</p>
+                            <h3 class="font-bold text-stone-900 mt-2">Eventos completos</h3>
                             <p class="text-sm text-stone-600 mt-1">Casamientos, 15 y más.</p>
                         </div>
                     </div>
                 </div>
                 <div class="bg-blush-500 rounded-[28px] p-8 text-white">
-                    <p class="font-mono text-xs tracking-widest text-blush-100 uppercase">Ocasiones</p>
+                    <p class="font-mono text-xs tracking-widest text-white/70 uppercase">Ocasiones</p>
                     <h3 class="text-2xl font-black mt-2">¿Tenés un evento cerca?</h3>
-                    <p class="text-white/80 text-sm mt-3">Contanos qué tenés en mente y te armamos una propuesta sin compromiso. Ramos, centros de mesa y decoración completa.</p>
+                    <p class="text-white/85 text-sm mt-3">Contanos qué tenés en mente y te armamos una propuesta sin compromiso. Ramos, centros de mesa y decoración completa.</p>
                     <div class="flex flex-wrap gap-2 mt-6">
                         <span class="bg-white text-stone-900 rounded-full px-4 py-2 text-xs font-bold">Cumpleaños</span>
                         <span class="bg-white text-stone-900 rounded-full px-4 py-2 text-xs font-bold">Aniversarios</span>
@@ -271,22 +280,22 @@
                         <span class="bg-white text-stone-900 rounded-full px-4 py-2 text-xs font-bold">Condolencias</span>
                         <span class="bg-white text-stone-900 rounded-full px-4 py-2 text-xs font-bold">15 Años</span>
                     </div>
-                    <a href="https://wa.me/542364515627?text=Hola!%20Quiero%20consultar%20por%20decoraci%C3%B3n%20para%20un%20evento" class="inline-block mt-6 bg-stone-900 text-white px-6 py-3 rounded-full text-sm font-black hover:bg-black transition">Consultar por evento</a>
+                    <a href="https://wa.me/542364515627?text=Hola!%20Quiero%20consultar%20por%20decoraci%C3%B3n%20para%20un%20evento" class="inline-block mt-6 bg-stone-900 text-white px-6 py-3 rounded-full text-sm font-bold hover:bg-black transition">Consultar por evento</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Galería -->
-    <section class="py-12 bg-stone-50">
+    <section class="py-12 bg-[#fdfaf8]">
         <div class="max-w-7xl mx-auto px-4">
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-                <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=600&h=600&fit=crop" alt="Ramo" class="rounded-3xl w-full h-48 md:h-64 object-cover">
-                <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=600&h=600&fit=crop" alt="Flores mixtas" class="rounded-3xl w-full h-48 md:h-64 object-cover">
-                <img src="https://images.unsplash.com/photo-1487537023671-8dce1a785863?w=600&h=600&fit=crop" alt="Bouquet" class="rounded-3xl w-full h-48 md:h-64 object-cover">
-                <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600&h=600&fit=crop" alt="Centro de mesa" class="rounded-3xl w-full h-48 md:h-64 object-cover hidden md:block">
-                <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&h=600&fit=crop" alt="Plantas" class="rounded-3xl w-full h-48 md:h-64 object-cover hidden md:block">
-                <img src="https://images.unsplash.com/photo-1490772888775-55fceea286b8?w=600&h=600&fit=crop" alt="Ramo primaveral" class="rounded-3xl w-full h-48 md:h-64 object-cover hidden md:block">
+                <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600&h=600&fit=crop" alt="Ramo de rosas rojas" class="rounded-3xl w-full h-48 md:h-64 object-cover">
+                <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=600&h=600&fit=crop" alt="Ramo mixto colorido" class="rounded-3xl w-full h-48 md:h-64 object-cover">
+                <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=600&h=600&fit=crop" alt="Bouquet elegante" class="rounded-3xl w-full h-48 md:h-64 object-cover">
+                <img src="https://images.unsplash.com/photo-1487070183336-bb84bfee1593?w=600&h=600&fit=crop" alt="Flores blancas delicadas" class="rounded-3xl w-full h-48 md:h-64 object-cover hidden md:block">
+                <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600&h=600&fit=crop" alt="Planta de interior" class="rounded-3xl w-full h-48 md:h-64 object-cover hidden md:block">
+                <img src="https://images.unsplash.com/photo-1446071103084-c257b5f70672?w=600&h=600&fit=crop" alt="Lavanda y flores silvestres" class="rounded-3xl w-full h-48 md:h-64 object-cover hidden md:block">
             </div>
             <p class="text-center text-stone-400 text-xs mt-4">Fotos de muestra. Se reemplazan por fotos reales de sus ramos.</p>
         </div>
@@ -296,7 +305,7 @@
     <section id="contacto" class="py-12 md:py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4">
             <div class="text-center mb-8">
-                <p class="text-blush-600 font-black text-xs tracking-[0.18em] uppercase">Contacto</p>
+                <p class="text-blush-500 font-bold text-xs tracking-[0.18em] uppercase">Contacto</p>
                 <h2 class="text-3xl md:text-4xl font-black text-stone-900 tracking-tight mt-1">Pedí tu ramo por WhatsApp</h2>
                 <p class="text-stone-500 mt-2">Junín, Mendoza · Te respondemos en el momento</p>
             </div>
@@ -314,7 +323,7 @@
                         <span class="ml-auto text-xl">→</span>
                     </a>
                     <div class="bg-stone-50 rounded-3xl p-5 border border-stone-200 flex items-center gap-4">
-                        <span class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">📘</span>
+                        <span class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center flex-shrink-0 text-lg">📘</span>
                         <div>
                             <p class="font-bold text-stone-900">Facebook</p>
                             <p class="text-stone-600 text-sm">Florería Casa Lanza</p>
@@ -327,7 +336,7 @@
                 </div>
                 <div class="lg:col-span-3">
                     <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm">
-                        <iframe title="Mapa Florería Casa Lanza - Junín Mendoza" src="https://www.google.com/maps?q=Junin+Mendoza+Floreria&z=15&output=embed" class="w-full h-[380px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <iframe title="Mapa Florería Casa Lanza - Junín Mendoza" src="https://www.google.com/maps?q=Junin+Mendoza&z=14&output=embed" class="w-full h-[380px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         <div class="p-4 flex flex-wrap items-center justify-between gap-3">
                             <p class="text-sm text-stone-600"><span class="font-bold text-stone-900">Florería Casa Lanza</span> · Junín, Mendoza</p>
                             <a href="https://www.google.com/maps/search/?api=1&query=Floreria+Casa+Lanza+Junin+Mendoza" target="_blank" rel="noopener" class="bg-white border border-stone-300 text-stone-900 px-4 py-2 rounded-full text-sm font-bold hover:bg-stone-50 transition">Abrir en Google Maps</a>
@@ -344,7 +353,7 @@
             <div class="flex flex-col md:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
                     <div class="w-8 h-8 bg-blush-500 rounded-lg flex items-center justify-center">
-                        <span class="text-white font-black text-xs">CL</span>
+                        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 6c1 1.5 1.5 2.7 1.5 3.9M12 6c-1 1.5-1.5 2.7-1.5 3.9M18 12c-1.5-1-2.7-1.5-3.9-1.5M6 12c1.5 1 2.7 1.5 3.9 1.5"/><path d="M16.2 7.8c-1.7.2-3 .7-3.9 1.6M7.8 16.2c1.7-.2 3-.7 3.9-1.6M16.2 16.2c-1.7-.2-3-.7-3.9-1.6M7.8 7.8c1.7.2 3 .7 3.9 1.6"/></svg>
                     </div>
                     <div>
                         <p class="font-black text-white text-sm leading-none">CASA LANZA</p>
